@@ -1,20 +1,26 @@
-import { useContext } from "react"; // PLесь хук для доступа к контексту
-import { ThemeContext } from "./ThemeContext";
+import { useContext } from 'react';
+import { ThemeContext } from './ThemeContext';
 
 function Cart() {
-  const { cartItems } = useContext(ThemeContext);
+  const { cartItems, removeFromCart, getTotalPrice } = useContext(ThemeContext);
 
   return (
-    <div>
+    <div style={{ padding: "20px" }}>
       <h2>Корзина</h2>
-      {cartItems.length === 0 && <p>Корзина пуста</p>} 
-      {cartItems.map((item, index) => (// где 0 идет проверка пусто в корзине или нет если да то корзина пуста,
-      //еще мап преобразует элементыв jsx 
-        <div key={index}>
-          <h3>{item.name}</h3>
-          <p>Количество: {item.quantity}</p>
-        </div>//название каждоого товара
-      ))}
+      {cartItems.length === 0 ? (//проверка пустая ли корзина
+        <p>Корзина пуста</p>
+      ) : (
+        <div>
+          {cartItems.map(item => (
+            <div key={item.id} style={{ display: "flex", justifyContent: "space-between", marginBottom: "10px" }}>
+              <span>{item.name} * {item.quantity}</span>
+              <span>{item.price * item.quantity} ₽</span> 
+              <button onClick={() => removeFromCart(item.id)}>Удалить</button>
+            </div>//*вычисляет итоговую стоимость и удаляет товар*//
+          ))}
+          <h3>Итого: {getTotalPrice()} ₽</h3>
+        </div>
+      )}
     </div>
   );
 }

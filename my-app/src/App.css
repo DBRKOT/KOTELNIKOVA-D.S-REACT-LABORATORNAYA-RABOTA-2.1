@@ -40,3 +40,39 @@
 .read-the-docs {
   color: #888888;
 }
+/* ====== Тема светлая ====== */
+.light-theme {
+  background-color: #f9f9f9;
+  color: #222;
+}
+
+.light-theme button {
+  background-color: #e2e2e2;
+  color: #222;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.light-theme button:hover {
+  background-color: #d1d1d1;
+}
+
+/* ====== Тема тёмная ====== */
+.dark-theme {
+  background-color: #222;
+  color: #f9f9f9;
+}
+
+.dark-theme button {
+  background-color: #444;
+  color: #f9f9f9;
+  border: 1px solid #666;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.dark-theme button:hover {
+  background-color: #555;
+}
+

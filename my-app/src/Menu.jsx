@@ -1,36 +1,28 @@
-import { NavLink, Link } from "react-router-dom";
-import { useContext } from "react";
-import { ThemeContext } from "./ThemeContext";
+import { NavLink } from 'react-router-dom';
+import { useContext } from 'react';
+import { ThemeContext } from './ThemeContext';
 
 function Menu() {
-  const { theme, toggleTheme, cartItems } = useContext(ThemeContext);
+  const { theme, toggleTheme, getTotalItems } = useContext(ThemeContext);
 
-  const navLinkStyle = ({ isActive }) => {
-    return {
-      color: isActive ? "red" : theme === "dark" ? "#fff" : "#000",
-      fontWeight: isActive ? "bold" : "normal",
-      marginRight: "10px",
-      textDecoration: "none"
-    };
-  };
+  const linkStyle = ({ isActive }) => ({
+    marginRight: "15px",
+    textDecoration: "none",
+    color: isActive ? "purple" : theme === "dark" ? "#ffffffff" : "#000"
+  });
 
   return (
-    <nav style={{ marginBottom: "20px", padding: "10px", backgroundColor: theme === "dark" ? "#333" : "#f0f0f0" }}>
-      <NavLink to="/" end style={navLinkStyle}>
-        Главная
-      </NavLink>
-      <NavLink to="/about" style={navLinkStyle}>
-        О нас
-      </NavLink>
-      <Link to="/product/1" style={navLinkStyle({})}>Товар 1</Link>
-      <Link to="/product/2" style={navLinkStyle({})}>Товар 2</Link>
-      <Link to="/cart" style={navLinkStyle({})}>Корзина ({cartItems.length})</Link>{/*на корзину*/}
-      <Link to="/login" style={navLinkStyle({})}>Вход</Link>
-      <button onClick={toggleTheme} style={{ marginLeft: "20px" }}>
-        Переключить тему ({theme})
+    <nav style={{ marginBottom: "20px" }}>
+      <NavLink to="/home" style={linkStyle}>Главная</NavLink> 
+      <NavLink to="/about" style={linkStyle}>О нас</NavLink>
+      <NavLink to="/products" style={linkStyle}>Каталог</NavLink>
+      <NavLink to="/cart" style={linkStyle}>Корзина ({getTotalItems()})</NavLink>
+      <NavLink to="/login" style={linkStyle}>Вход</NavLink>
+      <button onClick={toggleTheme} style={{ marginLeft: "20px" }}> 
+        Сменить тему ({theme})
       </button>
     </nav>
-  );
+  );//использовала navlink
 }
 
 export default Menu;

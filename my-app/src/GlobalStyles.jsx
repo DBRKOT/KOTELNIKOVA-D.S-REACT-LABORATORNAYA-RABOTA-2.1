@@ -1,22 +1,17 @@
-import { useContext } from "react";
-import { ThemeContext } from "./ThemeContext";
+import { useContext } from 'react';
+import { ThemeContext } from './ThemeContext';
 
 function GlobalStyles({ children }) {
   const { theme } = useContext(ThemeContext);
 
-  const appStyles = {
-    backgroundColor: theme === "dark" ? "#333" : "#fff",
-    color: theme === "dark" ? "#fff" : "#000",
-    minHeight: "100px",
-    padding: "20px",
-    margin: 0
+  const style = {
+    backgroundColor: theme === "dark" ? "#222" : "#faf1f8ff",
+    color: theme === "dark" ? "#ffffffff" : "#000",
+    minHeight: "100vh",
+    padding: "20px"
   };
 
-  return (
-    <div style={appStyles}>
-      {children}
-    </div>
-  );
+  return <div style={style}>{children}</div>;
 }
 
 export default GlobalStyles;
